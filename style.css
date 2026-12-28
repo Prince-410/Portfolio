@@ -260,7 +260,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 26px;
+  gap: 12px clamp(16px, 5vw, 26px);
   margin-top: 32px;
 }
 .with-icon {
