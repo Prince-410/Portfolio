@@ -55,7 +55,7 @@ vercel.json        Font caching and security headers
 
 ## Publish it
 
-Vercel publishes every push to `main`. Other branches get a preview link first.
+Push to `main` and Vercel should publish it. If the site hasn’t changed after a minute, publish from this folder with `vercel deploy --prod`.
 
 ## Credits
 
