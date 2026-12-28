@@ -2,1449 +2,488 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prince Lakhani | Full-Stack Developer & AI/ML Engineer</title>
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prince Lakhani | AI/ML Engineer &amp; Full-Stack Developer</title>
     <meta
       name="description"
-      content="Portfolio of Prince Lakhani — B.Tech CSE (AI-ML) student at Adani University. Full-Stack Developer, Machine Learning enthusiast, and passionate software engineer from Gujarat, India."
-    />
-    <meta
-      name="keywords"
-      content="Prince Lakhani, Full Stack Developer, AI ML Engineer, Portfolio, React, Python, Machine Learning"
+      content="Final-year B.Tech CSE (AI-ML) student at Adani University. Forecasting, speech scoring, live inference and real-time apps, each with results you can check."
     />
     <meta name="author" content="Prince Lakhani" />
+    <link rel="canonical" href="https://princelakhani.in/" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10172A" media="(prefers-color-scheme: dark)" />
 
-    <!-- Open Graph -->
-    <meta
-      property="og:title"
-      content="Prince Lakhani | Full-Stack Developer & AI/ML Engineer"
-    />
+    <!-- Preview shown when the site is shared on LinkedIn, WhatsApp and so on -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://princelakhani.in/" />
+    <meta property="og:title" content="Prince Lakhani | AI/ML Engineer &amp; Full-Stack Developer" />
     <meta
       property="og:description"
-      content="Junior B.Tech CSE (AI-ML) student building scalable software systems and applying machine learning to solve real-world problems."
+      content="I build machine-learning systems and check them against the real world. Open to a January–June 2027 internship, then full-time roles."
     />
-    <meta property="og:type" content="website" />
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+    <meta property="og:image" content="https://princelakhani.in/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Prince Lakhani. I build machine-learning systems and check them against the real world."
     />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Set the theme before the first paint, so the page never flashes the wrong one -->
+    <script>
+      (function () {
+        var saved;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        document.documentElement.dataset.theme =
+          saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      })();
+    </script>
 
+    <link rel="preload" href="assets/fonts/AnekLatin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Prince Lakhani",
+        "url": "https://princelakhani.in/",
+        "description": "Final-year B.Tech CSE (AI-ML) student building machine-learning and full-stack systems.",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Adani University" },
+        "sameAs": [
+          "https://github.com/Prince-410",
+          "https://www.linkedin.com/in/prince-lakhani-5233403a7/"
+        ]
+      }
+    </script>
   </head>
 
   <body>
-    <!-- Cursor Glow Effect -->
-    <div class="cursor-glow" id="cursorGlow"></div>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Particle Canvas -->
-    <canvas id="particleCanvas"></canvas>
-
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-      <div class="nav-container">
-        <a href="#hero" class="nav-logo">
-          <span class="logo-bracket">&lt;</span>
-          <span class="logo-text">PL</span>
-          <span class="logo-bracket">/&gt;</span>
-        </a>
-        <div class="nav-links" id="navLinks">
-          <a href="#about" class="nav-link" data-section="about">About</a>
-          <a href="#skills" class="nav-link" data-section="skills">Skills</a>
-          <a href="#projects" class="nav-link" data-section="projects"
-            >Projects</a
-          >
-          <a href="#education" class="nav-link" data-section="education"
-            >Education</a
-          >
-          <a href="#results" class="nav-link" data-section="results">Results</a>
-          <a
-            href="#certifications"
-            class="nav-link"
-            data-section="certifications"
-            >Certifications</a
-          >
-          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-        </div>
-        <a href="#contact" class="nav-cta">Let's Talk</a>
-        <button
-          class="mobile-toggle"
-          id="mobileToggle"
-          aria-label="Toggle navigation menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#top">Prince Lakhani</a>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#results">Results</a>
+          <a href="#contact">Contact</a>
+          <!-- To show the résumé: put PrinceLakhani-Resume.pdf in this folder, then delete the word "hidden". -->
+          <a href="PrinceLakhani-Resume.pdf" hidden>Résumé</a>
+        </nav>
+        <button class="theme" type="button" id="themeToggle" aria-label="Switch to dark theme" hidden>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
         </button>
       </div>
-    </nav>
+    </header>
 
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
-      <div class="mobile-menu-content">
-        <a href="#about" class="mobile-nav-link">About</a>
-        <a href="#skills" class="mobile-nav-link">Skills</a>
-        <a href="#projects" class="mobile-nav-link">Projects</a>
-        <a href="#education" class="mobile-nav-link">Education</a>
-        <a href="#results" class="mobile-nav-link">Results</a>
-        <a href="#certifications" class="mobile-nav-link">Certifications</a>
-        <a href="#contact" class="mobile-nav-link">Contact</a>
-      </div>
-    </div>
-
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          <span>Available for Internship</span>
-        </div>
-        <h1 class="hero-title">
-          <span class="hero-greeting">Hello, I'm</span>
-          <span class="hero-name">
-            <span class="name-letter" style="--i: 0">P</span
-            ><span class="name-letter" style="--i: 1">r</span
-            ><span class="name-letter" style="--i: 2">i</span
-            ><span class="name-letter" style="--i: 3">n</span
-            ><span class="name-letter" style="--i: 4">c</span
-            ><span class="name-letter" style="--i: 5">e</span>
-            <span class="name-space"> </span>
-            <span class="name-letter" style="--i: 6">L</span
-            ><span class="name-letter" style="--i: 7">a</span
-            ><span class="name-letter" style="--i: 8">k</span
-            ><span class="name-letter" style="--i: 9">h</span
-            ><span class="name-letter" style="--i: 10">a</span
-            ><span class="name-letter" style="--i: 11">n</span
-            ><span class="name-letter" style="--i: 12">i</span>
-          </span>
-        </h1>
-        <div class="hero-typewriter">
-          <span class="typewriter-prefix">I build </span>
-          <span class="typewriter-text" id="typewriterText"></span>
-          <span class="typewriter-cursor">|</span>
-        </div>
-        <p class="hero-description">
-          Junior B.Tech CSE (AI-ML) student at
-          <strong>Adani University</strong> with strong foundations in
-          full-stack development, data science, data analytics, and machine
-          learning. Passionate about building scalable software systems and
-          applying intelligent, data-driven solutions to real-world problems.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">
-            <span>View My Work</span>
-            <i data-lucide="arrow-down-right"></i>
-          </a>
-          <a href="#contact" class="btn btn-outline">
-            <span>Get In Touch</span>
-            <i data-lucide="send"></i>
-          </a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-number" data-target="5">0</span
-            ><span class="stat-plus">+</span>
-            <span class="stat-label">Projects</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="8">0</span
-            ><span class="stat-plus">+</span>
-            <span class="stat-label">Technologies</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="4">0</span
-            ><span class="stat-plus">+</span>
-            <span class="stat-label">Certifications</span>
-          </div>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="code-window">
-          <div class="code-header">
-            <div class="code-dots">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-yellow"></span>
-              <span class="dot dot-green"></span>
-            </div>
-            <span class="code-filename">prince.js</span>
-          </div>
-          <div class="code-body">
-            <pre><code><span class="code-keyword">const</span> <span class="code-variable">prince</span> = {
-  <span class="code-property">name</span>: <span class="code-string">"Prince Lakhani"</span>,
-  <span class="code-property">role</span>: <span class="code-string">"AI/ML, DS & Full-Stack"</span>,
-  <span class="code-property">location</span>: <span class="code-string">"Gujarat, India"</span>,
-  <span class="code-property">university</span>: <span class="code-string">"Adani University"</span>,
-  <span class="code-property">skills</span>: [
-    <span class="code-string">"React"</span>, <span class="code-string">"Node.js"</span>,
-    <span class="code-string">"Python"</span>, <span class="code-string">"TensorFlow"</span>,
-    <span class="code-string">"MongoDB"</span>, <span class="code-string">"Docker"</span>
-  ],
-  <span class="code-property">passion</span>: <span class="code-string">"Building the future"</span>,
-  <span class="code-method">code</span>: () => <span class="code-string">"🚀 Let's build!"</span>
-};</code></pre>
-          </div>
-        </div>
-      </div>
-      <div class="hero-scroll-indicator">
-        <div class="scroll-line"></div>
-        <span>Scroll Down</span>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section about" id="about">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">&lt;about&gt;</span>
-          <h2 class="section-title">
-            About <span class="text-gradient">Me</span>
-          </h2>
-          <p class="section-subtitle">Get to know the person behind the code</p>
-        </div>
-        <div class="about-grid">
-          <div class="about-content">
-            <div class="about-text">
-              <p>
-                I'm a <strong>Junior B.Tech CSE (AI-ML)</strong> student at
-                Adani University, Ahmedabad, with a deep passion for building
-                technology that matters. My journey in tech started with
-                curiosity about how things work and evolved into a relentless
-                pursuit of building scalable, intelligent software solutions.
-              </p>
-              <p>
-                I specialize in the intersection of
-                <strong>Artificial Intelligence</strong> and
-                <strong>Machine learning</strong>, creating applications that
-                are not only visually stunning but also powered by intelligent
-                data-driven insights. From crafting responsive frontends with
-                React.js to building robust backends with Node.js and deploying
-                ML models on the cloud — I love turning ideas into reality.
-              </p>
-              <p>
-                When I'm not coding, you'll find me exploring new technologies,
-                participating in hackathons, or diving into research papers on
-                deep learning and data science.
-              </p>
-            </div>
-            <div class="about-info-grid">
-              <div class="info-card">
-                <i data-lucide="map-pin" class="info-icon"></i>
-                <div>
-                  <span class="info-label">Location</span>
-                  <span class="info-value">Gujarat, India</span>
-                </div>
-              </div>
-              <div class="info-card">
-                <i data-lucide="graduation-cap" class="info-icon"></i>
-                <div>
-                  <span class="info-label">University</span>
-                  <span class="info-value">Adani University</span>
-                </div>
-              </div>
-              <div class="info-card">
-                <i data-lucide="code-2" class="info-icon"></i>
-                <div>
-                  <span class="info-label">Specialization</span>
-                  <span class="info-value">AI & ML</span>
-                </div>
-              </div>
-              <div class="info-card">
-                <i data-lucide="mail" class="info-icon"></i>
-                <div>
-                  <span class="info-label">Email</span>
-                  <span class="info-value">princelakhani74@gmail.com</span>
-                </div>
-              </div>
-            </div>
-            <div class="about-resume-action" style="margin-top: 2.5rem">
-              <a
-                href="PrinceLakhani-Resume.pdf"
-                target="_blank"
-                class="btn btn-primary"
-              >
-                <span>View & Download Resume</span>
-                <i data-lucide="download"></i>
-              </a>
-            </div>
-          </div>
-          <div class="about-visual">
-            <div class="tech-orbit">
-              <div class="orbit-center">
-                <span class="orbit-icon">👨‍💻</span>
-              </div>
-              <div class="orbit-ring orbit-ring-1">
-                <div class="orbit-item" style="--angle: 0deg">
-                  <span>⚛️</span>
-                </div>
-                <div class="orbit-item" style="--angle: 120deg">
-                  <span>🐍</span>
-                </div>
-                <div class="orbit-item" style="--angle: 240deg">
-                  <span>🗄️</span>
-                </div>
-              </div>
-              <div class="orbit-ring orbit-ring-2">
-                <div class="orbit-item" style="--angle: 60deg">
-                  <span>🤖</span>
-                </div>
-                <div class="orbit-item" style="--angle: 180deg">
-                  <span>☁️</span>
-                </div>
-                <div class="orbit-item" style="--angle: 300deg">
-                  <span>🐳</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="section skills" id="skills">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">&lt;skills&gt;</span>
-          <h2 class="section-title">
-            Technical <span class="text-gradient">Arsenal</span>
-          </h2>
-          <p class="section-subtitle">Technologies & tools I work with</p>
-        </div>
-        <div class="skills-categories">
-          <!-- Languages -->
-          <div class="skill-category" data-category="languages">
-            <div class="category-header">
-              <div class="category-icon">
-                <i data-lucide="code-2"></i>
-              </div>
-              <h3 class="category-title">Languages</h3>
-            </div>
-            <div class="skill-tags">
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #3776ab"></span
-                >Python
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #f7df1e"></span
-                >JavaScript
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #ed8b00"></span>Java
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #00599c"></span
-                >C/C++
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #e34f26"></span
-                >HTML/CSS
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #4479a1"></span>SQL
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #000000"></span>PHP
-              </div>
-            </div>
-          </div>
-          <!-- AI/ML -->
-          <div class="skill-category" data-category="aiml">
-            <div class="category-header">
-              <div class="category-icon">
-                <i data-lucide="brain"></i>
-              </div>
-              <h3 class="category-title">AI / ML</h3>
-            </div>
-            <div class="skill-tags">
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #339933"></span
-                >FastAPI
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #ff6f00"></span
-                >TensorFlow
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #ee4c2c"></span
-                >PyTorch
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #f7931e"></span
-                >Scikit-learn
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #150458"></span
-                >Pandas
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #013243"></span
-                >NumPy
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #11557c"></span
-                >Matplotlib
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #444876"></span
-                >Seaborn
-              </div>
-            </div>
-          </div>
-          <!-- Web & Frameworks -->
-          <div class="skill-category" data-category="web">
-            <div class="category-header">
-              <div class="category-icon">
-                <i data-lucide="globe"></i>
-              </div>
-              <h3 class="category-title">Web & Frameworks</h3>
-            </div>
-            <div class="skill-tags">
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #61dafb"></span
-                >React.js
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #339933"></span
-                >Node.js
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #000000"></span
-                >Express.js
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #009688"></span>REST
-                APIs
-              </div>
-            </div>
-          </div>
-          <!-- Databases & Cloud -->
-          <div class="skill-category" data-category="cloud">
-            <div class="category-header">
-              <div class="category-icon">
-                <i data-lucide="database"></i>
-              </div>
-              <h3 class="category-title">Databases & Cloud</h3>
-            </div>
-            <div class="skill-tags">
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #47a248"></span
-                >MongoDB
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #4169e1"></span
-                >PostgreSQL
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #4479a1"></span
-                >MySQL
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #ffca28"></span
-                >Firebase
-              </div>
-            </div>
-          </div>
-          <!-- Tools & Platforms -->
-          <div class="skill-category" data-category="tools">
-            <div class="category-header">
-              <div class="category-icon">
-                <i data-lucide="wrench"></i>
-              </div>
-              <h3 class="category-title">Tools & Platforms</h3>
-            </div>
-            <div class="skill-tags">
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #f05032"></span>Git
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #181717"></span
-                >GitHub
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #2496ed"></span
-                >Docker
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #007acc"></span>VS
-                Code
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #f37626"></span
-                >Jupyter
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #ff6c37"></span
-                >Postman
-              </div>
-            </div>
-          </div>
-          <!-- Core CS -->
-          <div class="skill-category" data-category="core">
-            <div class="category-header">
-              <div class="category-icon">
-                <i data-lucide="cpu"></i>
-              </div>
-              <h3 class="category-title">Core CS</h3>
-            </div>
-            <div class="skill-tags">
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #ff4444"></span>Data
-                Structures
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #ff6b6b"></span
-                >Algorithms
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #4ecdc4"></span>OOP
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #45b7d1"></span
-                >System Design
-              </div>
-              <div class="skill-tag">
-                <span class="skill-dot" style="--dot-color: #96ceb4"></span
-                >Agile/Scrum
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="section projects" id="projects">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">&lt;projects&gt;</span>
-          <h2 class="section-title">
-            Featured <span class="text-gradient">Projects</span>
-          </h2>
-          <p class="section-subtitle">Things I've built that I'm proud of</p>
-        </div>
-        <div class="projects-grid">
-          <!-- Project 1: Automated Essay Scoring -->
-          <div class="project-card project-featured" data-tilt>
-            <div class="project-image">
-              <div
-                class="project-image-placeholder"
-                style="
-                  --gradient: linear-gradient(135deg, #7f00ff 0%, #e100ff 100%);
-                "
-              >
-                <i data-lucide="file-text" class="project-placeholder-icon"></i>
-              </div>
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a
-                    href="https://github.com/Prince-410/Automated-Essay-Scoring"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-link-btn"
-                    aria-label="View Project"
-                  >
-                    <i data-lucide="eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-year">2026</div>
-              <h3 class="project-title">Automated Essay Scoring</h3>
-              <p class="project-description">
-                An advanced deep learning system designed to automatically grade
-                student essays. Utilizes state-of-the-art Natural Language
-                Processing (NLP) models, including DeBERTa and BERT, along with
-                custom feature engineering. Achieved a Quadratic Weighted Kappa
-                (QWK) score of 0.926 (92.6% agreement with human graders),
-                matching the reliability of professional human graders.
-              </p>
-              <div class="project-tech">
-                <span class="tech-badge">Python</span>
-                <span class="tech-badge">NLP</span>
-                <span class="tech-badge">PyTorch</span>
-                <span class="tech-badge">Transformers</span>
-                <span class="tech-badge">Scikit-learn</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 2: FoodieDash -->
-          <div class="project-card" data-tilt>
-            <div class="project-image">
-              <div
-                class="project-image-placeholder"
-                style="
-                  --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                "
-              >
-                <i data-lucide="utensils" class="project-placeholder-icon"></i>
-              </div>
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a
-                    href="https://github.com/Prince-410/Online-Food-Ordering-System"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-link-btn"
-                    aria-label="View Project"
-                  >
-                    <i data-lucide="eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-year">2025</div>
-              <h3 class="project-title">
-                FoodieDash — Online Food Ordering System
-              </h3>
-              <p class="project-description">
-                A full-stack food delivery platform with glassmorphism UI,
-                real-time order tracking, JWT authentication, admin dashboard,
-                cart management, and role-based access control. Built with a
-                premium dark theme and responsive design.
-              </p>
-              <div class="project-tech">
-                <span class="tech-badge">React.js</span>
-                <span class="tech-badge">Node.js</span>
-                <span class="tech-badge">MongoDB</span>
-                <span class="tech-badge">Express.js</span>
-                <span class="tech-badge">TypeScript</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3: Laptop Price Predictor -->
-          <div class="project-card" data-tilt>
-            <div class="project-image">
-              <div
-                class="project-image-placeholder"
-                style="
-                  --gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-                "
-              >
-                <i data-lucide="laptop" class="project-placeholder-icon"></i>
-              </div>
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a
-                    href="https://github.com/Prince-410/laptop-price-predictor"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-link-btn"
-                    aria-label="View Project"
-                  >
-                    <i data-lucide="eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-year">2025</div>
-              <h3 class="project-title">Laptop Price Predictor</h3>
-              <p class="project-description">
-                An ML-powered application that predicts laptop prices based on
-                specifications. Features a modern glassmorphism UI, FastAPI
-                backend, and trained ML model deployed for real-time inference.
-              </p>
-              <div class="project-tech">
-                <span class="tech-badge">Python</span>
-                <span class="tech-badge">Scikit-learn</span>
-                <span class="tech-badge">FastAPI</span>
-                <span class="tech-badge">HTML/CSS</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 4: ML Disease Prediction -->
-          <div class="project-card" data-tilt>
-            <div class="project-image">
-              <div
-                class="project-image-placeholder"
-                style="
-                  --gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-                "
-              >
-                <i
-                  data-lucide="heart-pulse"
-                  class="project-placeholder-icon"
-                ></i>
-              </div>
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a
-                    href="https://github.com/Prince-410"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-link-btn"
-                    aria-label="View Project"
-                  >
-                    <i data-lucide="eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-year">2025</div>
-              <h3 class="project-title">ML-Based Disease Prediction System</h3>
-              <p class="project-description">
-                End-to-end ML pipeline with data preprocessing, feature
-                engineering, and model training achieving 94% accuracy. Compared
-                5 classification algorithms and deployed a prediction API via
-                Flask on GCP handling 200+ daily inference requests.
-              </p>
-              <div class="project-tech">
-                <span class="tech-badge">Python</span>
-                <span class="tech-badge">Scikit-learn</span>
-                <span class="tech-badge">Flask</span>
-                <span class="tech-badge">GCP</span>
-                <span class="tech-badge">Pandas</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 5: Real-Time Chat -->
-          <div class="project-card" data-tilt>
-            <div class="project-image">
-              <div
-                class="project-image-placeholder"
-                style="
-                  --gradient: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
-                "
-              >
-                <i
-                  data-lucide="message-circle"
-                  class="project-placeholder-icon"
-                ></i>
-              </div>
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a
-                    href="https://github.com/Prince-410"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-link-btn"
-                    aria-label="View Project"
-                  >
-                    <i data-lucide="eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-year">2025</div>
-              <h3 class="project-title">Real-Time Chat Application</h3>
-              <p class="project-description">
-                A real-time messaging platform supporting 100+ concurrent users
-                with WebSocket connections. Features message encryption, typing
-                indicators, read receipts, and media sharing capabilities.
-              </p>
-              <div class="project-tech">
-                <span class="tech-badge">React.js</span>
-                <span class="tech-badge">Socket.io</span>
-                <span class="tech-badge">Node.js</span>
-                <span class="tech-badge">Firebase</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 6: Restaurant Website -->
-          <div class="project-card" data-tilt>
-            <div class="project-image">
-              <div
-                class="project-image-placeholder"
-                style="
-                  --gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-                "
-              >
-                <i data-lucide="chef-hat" class="project-placeholder-icon"></i>
-              </div>
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a
-                    href="https://github.com/Prince-410/Restaurant"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-link-btn"
-                    aria-label="View Project"
-                  >
-                    <i data-lucide="eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-year">2025</div>
-              <h3 class="project-title">Restaurant Website</h3>
-              <p class="project-description">
-                A modern, responsive restaurant website featuring an elegant UI,
-                menu showcase, reservation system, and seamless user experience
-                with smooth animations and interactive elements.
-              </p>
-              <div class="project-tech">
-                <span class="tech-badge">JavaScript</span>
-                <span class="tech-badge">HTML5</span>
-                <span class="tech-badge">CSS3</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 7: Algorithm Visualizer -->
-          <div class="project-card" data-tilt>
-            <div class="project-image">
-              <div
-                class="project-image-placeholder"
-                style="
-                  --gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-                "
-              >
-                <i
-                  data-lucide="bar-chart-3"
-                  class="project-placeholder-icon"
-                ></i>
-              </div>
-              <div class="project-overlay">
-                <div class="project-links">
-                  <a
-                    href="https://github.com/Prince-410"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-link-btn"
-                    aria-label="View Project"
-                  >
-                    <i data-lucide="eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-year">2025</div>
-              <h3 class="project-title">Algorithm Visualizer</h3>
-              <p class="project-description">
-                Interactive visualization tool for 10+ sorting and pathfinding
-                algorithms (Dijkstra, A*, BFS, DFS, Merge Sort). Optimized
-                rendering pipeline achieving 60 FPS animations for datasets up
-                to 1,000 elements.
-              </p>
-              <div class="project-tech">
-                <span class="tech-badge">JavaScript</span>
-                <span class="tech-badge">HTML5</span>
-                <span class="tech-badge">CSS3</span>
-                <span class="tech-badge">Canvas API</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education Section -->
-    <section class="section education" id="education">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">&lt;education&gt;</span>
-          <h2 class="section-title">
-            My <span class="text-gradient">Education</span>
-          </h2>
-          <p class="section-subtitle">Academic journey & qualifications</p>
-        </div>
-        <div class="education-timeline">
-          <div class="timeline-item">
-            <div class="timeline-marker">
-              <div class="marker-dot"></div>
-              <div class="marker-line"></div>
-            </div>
-            <div class="timeline-card">
-              <div class="timeline-badge">2023 — 2027</div>
-              <h3 class="timeline-title">
-                B.Tech in Computer Science & Engineering (AI-ML)
-              </h3>
-              <h4 class="timeline-institution">
-                <i data-lucide="building-2"></i>
-                Adani University — Ahmedabad, Gujarat
-              </h4>
-              <div class="timeline-details">
-                <p><strong>Relevant Coursework:</strong></p>
-                <div class="coursework-tags">
-                  <span>Data Structures</span>
-                  <span>Algorithms</span>
-                  <span>Machine Learning</span>
-                  <span>Deep Learning</span>
-                  <span>Data Science</span>
-                  <span>Data Analytics</span>
-                  <span>DBMS</span>
-                  <span>Operating Systems</span>
-                  <span>Computer Networks</span>
-                  <span>Probability & Statistics</span>
-                  <span>Linear Algebra</span>
-                  <span>Discrete Mathematics</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-marker">
-              <div class="marker-dot"></div>
-              <div class="marker-line"></div>
-            </div>
-            <div class="timeline-card">
-              <div class="timeline-badge">Graduated 2023</div>
-              <h3 class="timeline-title">
-                Higher Secondary Certificate — Science (PCM + CS)
-              </h3>
-              <h4 class="timeline-institution">
-                <i data-lucide="building-2"></i>
-                Gujarat Secondary & Higher Secondary Education Board
-              </h4>
-              <div class="timeline-details">
-                <div class="score-highlights-row">
-                  <div class="score-highlight">
-                    <span class="score-label">Percentage</span>
-                    <span class="score-value">80%</span>
-                  </div>
-                  <div class="score-highlight">
-                    <span class="score-label">Percentile</span>
-                    <span class="score-value">96.87</span>
-                  </div>
-                </div>
-                <p>
-                  Scored 520/650 with <strong>92 in Mathematics</strong> and
-                  <strong>A1 in Computer Practical</strong>. Percentile ranks:
-                  Science Theory <strong>94.90</strong>, Overall
-                  <strong>96.87</strong>.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-marker">
-              <div class="marker-dot"></div>
-            </div>
-            <div class="timeline-card">
-              <div class="timeline-badge">Graduated 2021</div>
-              <h3 class="timeline-title">Secondary School Certificate (SSC)</h3>
-              <h4 class="timeline-institution">
-                <i data-lucide="building-2"></i>
-                Gujarat Secondary & Higher Secondary Education Board
-              </h4>
-              <div class="timeline-details">
-                <div class="score-highlights-row">
-                  <div class="score-highlight">
-                    <span class="score-label">Percentage</span>
-                    <span class="score-value">91%</span>
-                  </div>
-                  <div class="score-highlight">
-                    <span class="score-label">Percentile</span>
-                    <span class="score-value">98.21</span>
-                  </div>
-                  <div class="score-highlight">
-                    <span class="score-label">Grade</span>
-                    <span class="score-value">A1</span>
-                  </div>
-                </div>
-                <p>
-                  Scored 546/600 with <strong>98 in Sanskrit</strong>,
-                  <strong>96 in Gujarati</strong>, and
-                  <strong>94 in Mathematics</strong>. Computer Education:
-                  <strong>A1</strong> in both Theory & Practical.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Academic Results Section -->
-    <section class="section academic-results" id="results">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">&lt;results&gt;</span>
-          <h2 class="section-title">
-            Academic <span class="text-gradient">Performance</span>
-          </h2>
-          <p class="section-subtitle">
-            Semester-wise results and academic progress
+    <main id="main">
+      <section class="hero wrap" id="top">
+        <div class="hero-text">
+          <h1>I build <span class="nb">machine-learning</span> systems and check them against the real world.</h1>
+          <p class="lede">
+            Final-year B.Tech CSE (AI-ML) student at Adani University, Ahmedabad. Open to a
+            January–June 2027 internship, then <span class="nb">full-time</span> roles from <span class="nb">mid-2027</span>.
+          </p>
+          <p class="actions">
+            <a class="button" href="mailto:princelakhani74@gmail.com">Email me</a>
+            <a class="with-icon" href="https://github.com/Prince-410">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+              GitHub
+            </a>
+            <a class="with-icon" href="https://www.linkedin.com/in/prince-lakhani-5233403a7/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>
+              LinkedIn
+            </a>
           </p>
         </div>
 
-        <div class="academic-dashboard">
-          <!-- LEFT COLUMN: CGPA card + Analytics Chart -->
-          <div class="dashboard-left">
-            <!-- CGPA Overview -->
-            <div class="cgpa-card">
-              <div class="cgpa-circle">
-                <svg class="progress-ring" width="160" height="160">
-                  <circle
-                    class="progress-ring__circle-bg"
-                    stroke="rgba(255,255,255,0.05)"
-                    stroke-width="8"
-                    fill="transparent"
-                    r="70"
-                    cx="80"
-                    cy="80"
-                  />
-                  <circle
-                    class="progress-ring__circle"
-                    stroke="url(#cgpa-grad)"
-                    stroke-width="8"
-                    fill="transparent"
-                    r="70"
-                    cx="80"
-                    cy="80"
-                  />
-                  <defs>
-                    <linearGradient
-                      id="cgpa-grad"
-                      x1="0%"
-                      y1="0%"
-                      x2="100%"
-                      y2="100%"
-                    >
-                      <stop offset="0%" stop-color="#818cf8" />
-                      <stop offset="100%" stop-color="#a78bfa" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-                <div class="cgpa-value">
-                  <span class="cgpa-num" id="cgpaDisplay">--</span>
-                  <span class="cgpa-label">Current CGPA</span>
-                </div>
-              </div>
-              <div class="cgpa-stats">
-                <div class="cgpa-stat">
-                  <span class="stat-val">6</span>
-                  <span class="stat-lbl">Completed Semesters</span>
-                </div>
-                <div class="cgpa-stat">
-                  <span class="stat-val">0</span>
-                  <span class="stat-lbl">Upcoming Sem</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Performance Analytics Chart -->
-            <div class="analytics-card" id="analyticsCard">
-              <div class="analytics-header">
-                <div>
-                  <h3 class="analytics-title">Performance Analytics</h3>
-                  <p class="analytics-subtitle">SGPA &amp; CGPA trend</p>
-                </div>
-                <div class="analytics-legend">
-                  <span class="legend-item"
-                    ><span class="legend-dot sgpa-dot"></span>SGPA</span
-                  >
-                  <span class="legend-item"
-                    ><span class="legend-dot cgpa-dot"></span>CGPA</span
-                  >
-                </div>
-              </div>
-              <div class="analytics-chart-wrapper">
-                <canvas
-                  id="performanceChart"
-                  aria-label="Semester performance chart"
-                ></canvas>
-              </div>
-            </div>
-          </div>
-
-          <!-- RIGHT COLUMN: Semester Selector & Details -->
-          <div class="results-selector-container">
-            <div class="semester-tabs" id="semesterTabs">
-              <button class="sem-tab active" data-sem="1">Sem 1</button>
-              <button class="sem-tab" data-sem="2">Sem 2</button>
-              <button class="sem-tab" data-sem="3">Sem 3</button>
-              <button class="sem-tab" data-sem="4">Sem 4</button>
-              <button class="sem-tab" data-sem="5">Sem 5</button>
-              <button class="sem-tab" data-sem="6">Sem 6</button>
-            </div>
-
-            <div class="sem-details-card" id="semDetailsCard">
-              <!-- Content injected by JS -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Certifications Section -->
-    <section class="section certifications" id="certifications">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">&lt;certifications&gt;</span>
-          <h2 class="section-title">
-            Achievements & <span class="text-gradient">Certifications</span>
-          </h2>
-          <p class="section-subtitle">Milestones along the way</p>
-        </div>
-        <div class="cert-grid">
-          <div class="cert-card">
-            <div class="cert-icon-wrapper" style="--cert-color: #10b981">
-              <i data-lucide="code" class="cert-icon"></i>
-            </div>
-            <h3 class="cert-title">Data Science</h3>
-            <p class="cert-description">
-              Completed comprehensive Data Science certification course from
-              CodeWithHarry
-            </p>
-            <div class="cert-badge-tag">Data Science</div>
-          </div>
-          <div class="cert-card">
-            <div class="cert-icon-wrapper" style="--cert-color: #ff4444">
-              <i data-lucide="trophy" class="cert-icon"></i>
-            </div>
-            <h3 class="cert-title">Hackathon Finalist</h3>
-            <p class="cert-description">
-              Top 10 finalist in university-level hackathon out of 50+
-              participating teams
-            </p>
-            <div class="cert-badge-tag">Competition</div>
-          </div>
-          <div class="cert-card">
-            <div class="cert-icon-wrapper" style="--cert-color: #ffb300">
-              <i data-lucide="award" class="cert-icon"></i>
-            </div>
-            <h3 class="cert-title">Academic Excellence</h3>
-            <p class="cert-description">
-              Scored 91% (Percentile 98.21) in SSC and 80% (Percentile 96.87) in
-              HSC — Science Stream
-            </p>
-            <div class="cert-badge-tag">Academic</div>
-          </div>
-          <div class="cert-card">
-            <div class="cert-icon-wrapper" style="--cert-color: #0056d2">
-              <i data-lucide="book-open" class="cert-icon"></i>
-            </div>
-            <h3 class="cert-title">Coursera / NPTEL</h3>
-            <p class="cert-description">
-              Completed Machine Learning (Andrew Ng) and Deep Learning
-              Specialization courses
-            </p>
-            <div class="cert-badge-tag">Online Learning</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section contact" id="contact">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">&lt;contact&gt;</span>
-          <h2 class="section-title">
-            Let's <span class="text-gradient">Connect</span>
-          </h2>
-          <p class="section-subtitle">
-            Have a project in mind? Let's build something amazing together.
+        <figure class="bars">
+          <figcaption>Average miss when forecasting the next day’s peak electricity demand</figcaption>
+          <ul>
+            <li class="mine">
+              <span class="bar-label">My forecast</span>
+              <span class="bar" style="--size: 0.459"></span><span class="bar-value">2.8%</span>
+            </li>
+            <li>
+              <span class="bar-label">Repeating the latest official figure</span>
+              <span class="bar" style="--size: 0.703"></span><span class="bar-value">4.3%</span>
+            </li>
+            <li>
+              <span class="bar-label">Repeating the same day last week</span>
+              <span class="bar" style="--size: 1"></span><span class="bar-value">6.2%</span>
+            </li>
+          </ul>
+          <p class="note">
+            Five western Indian states, 270 evenings replayed, April to December 2026.
+            <a href="#forecast">How it works</a>
           </p>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-info-side">
-            <div class="contact-cta">
-              <h3>Ready to collaborate?</h3>
-              <p>
-                I'm always open to discussing new projects, creative ideas, or
-                opportunities to be part of your vision.
-              </p>
-            </div>
-            <div class="contact-methods">
-              <a
-                href="mailto:princelakhani74@gmail.com"
-                class="contact-method-card"
-              >
-                <div class="method-icon">
-                  <i data-lucide="mail"></i>
-                </div>
-                <div class="method-info">
-                  <span class="method-label">Email</span>
-                  <span class="method-value">princelakhani74@gmail.com</span>
-                </div>
-                <i data-lucide="arrow-up-right" class="method-arrow"></i>
-              </a>
-              <a href="tel:+918799347883" class="contact-method-card">
-                <div class="method-icon">
-                  <i data-lucide="phone"></i>
-                </div>
-                <div class="method-info">
-                  <span class="method-label">Phone</span>
-                  <span class="method-value">+91-8799347883</span>
-                </div>
-                <i data-lucide="arrow-up-right" class="method-arrow"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/prince-lakhani-5233403a7/?skipRedirect=true"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="contact-method-card"
-              >
-                <div class="method-icon">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-linkedin"
-                  >
-                    <path
-                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                    />
-                    <rect width="4" height="12" x="2" y="9" />
-                    <circle cx="4" cy="4" r="2" />
-                  </svg>
-                </div>
-                <div class="method-info">
-                  <span class="method-label">LinkedIn</span>
-                  <span class="method-value">PrinceLakhani</span>
-                </div>
-                <i data-lucide="arrow-up-right" class="method-arrow"></i>
-              </a>
-              <a
-                href="https://github.com/Prince-410"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="contact-method-card"
-              >
-                <div class="method-icon">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="lucide lucide-github"
-                  >
-                    <path
-                      d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
-                    />
-                    <path d="M9 18c-4.51 2-5-2-7-2" />
-                  </svg>
-                </div>
-                <div class="method-info">
-                  <span class="method-label">GitHub</span>
-                  <span class="method-value">Prince-410</span>
-                </div>
-                <i data-lucide="arrow-up-right" class="method-arrow"></i>
-              </a>
-            </div>
-          </div>
-          <div class="contact-form-side">
-            <form class="contact-form" id="contactForm">
-              <div class="form-group">
-                <label for="name" class="form-label">Your Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  class="form-input"
-                  placeholder="Name"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="email" class="form-label">Your Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  class="form-input"
-                  placeholder="Email Address"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label for="subject" class="form-label">Subject</label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  class="form-input"
-                  placeholder="Project Collaboration"
-                />
-              </div>
-              <div class="form-group">
-                <label for="message" class="form-label">Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  class="form-input form-textarea"
-                  placeholder="Tell me about your project..."
-                  rows="5"
-                  required
-                ></textarea>
-              </div>
-              <button
-                type="submit"
-                class="btn btn-primary btn-full"
-                id="submitBtn"
-              >
-                <span>Send Message</span>
-                <i data-lucide="send"></i>
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
+        </figure>
+      </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-content">
-          <div class="footer-brand">
-            <span class="footer-logo">
-              <span class="logo-bracket">&lt;</span>
-              <span class="logo-text">PL</span>
-              <span class="logo-bracket">/&gt;</span>
-            </span>
-            <p class="footer-tagline">
-              Building the future, one line of code at a time.
+      <section class="wrap work" id="work">
+        <h2>Work</h2>
+
+        <article class="project" id="forecast">
+          <div class="project-text">
+            <h3>Western India <span class="nb">peak-demand</span> forecast</h3>
+            <p>
+              Forecasts the next day’s highest electricity demand in five states. Each forecast is
+              saved publicly before the day begins, then graded against Grid-India’s official figure.
+            </p>
+            <p class="result">
+              Over 270 replayed evenings it missed by <b>2.8%</b> on average. Repeating the same day
+              last week misses by 6.2%.
+            </p>
+            <p>
+              A replay isn’t a public record. That one starts with the forecast for 11 January 2027.
+            </p>
+            <details>
+              <summary>Average miss by state</summary>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr><th scope="col">State</th><th scope="col">My forecast</th><th scope="col">Latest figure</th><th scope="col">Last week</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Gujarat</th><td>3.1%</td><td>5.1%</td><td>8.5%</td></tr>
+                    <tr><th scope="row">Maharashtra</th><td>2.4%</td><td>4.0%</td><td>4.9%</td></tr>
+                    <tr><th scope="row">Madhya Pradesh</th><td>2.5%</td><td>3.2%</td><td>5.5%</td></tr>
+                    <tr><th scope="row">Chhattisgarh</th><td>3.5%</td><td>4.9%</td><td>7.6%</td></tr>
+                    <tr><th scope="row">Goa</th><td>2.8%</td><td>4.4%</td><td>4.4%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+            <p class="stack">Python, LightGBM, TimesFM, GitHub Actions</p>
+            <p class="links">
+              <a href="https://prince-410.github.io/western-india-peak-forecast/">Live page<span class="vh"> for the peak-demand forecast</span></a>
+              <a href="https://github.com/Prince-410/western-india-peak-forecast">Code<span class="vh"> for the peak-demand forecast</span></a>
             </p>
           </div>
-          <div class="footer-socials">
-            <a
-              href="https://github.com/Prince-410"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-link"
-              aria-label="GitHub"
-              title="GitHub"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-github"
-              >
-                <path
-                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
-                />
-                <path d="M9 18c-4.51 2-5-2-7-2" />
-              </svg>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/prince-lakhani-5233403a7/?skipRedirect=true"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-link"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-linkedin"
-              >
-                <path
-                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                />
-                <rect width="4" height="12" x="2" y="9" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-            </a>
-            <a
-              href="mailto:princelakhani74@gmail.com"
-              class="social-link"
-              aria-label="Email"
-              title="Email"
-            >
-              <i data-lucide="mail"></i>
-            </a>
-            <a
-              href="tel:+918799347883"
-              class="social-link"
-              aria-label="Phone"
-              title="Phone"
-            >
-              <i data-lucide="phone"></i>
-            </a>
+          <figure class="chart">
+            <p class="chart-title">Gujarat’s daily peak demand, in megawatts</p>
+            <p class="legend">
+              <span><i class="key mine"></i>My forecast</span>
+              <span><i class="key"></i>Official figure</span>
+            </p>
+            <div class="plot" id="demandPlot"></div>
+            <figcaption>
+              The last 60 evenings of the replay. Demand falls by about 40% around Diwali, and the
+              biggest miss, 12.8%, is on Gujarati New Year.
+              <a href="https://github.com/Prince-410/western-india-peak-forecast/blob/main/data/history/lightgbm.csv">All the replayed forecasts</a>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="project">
+          <div class="project-text">
+            <h3>Fair pronunciation scorer</h3>
+            <p>
+              Read an English sentence aloud and it turns from pencil to ink, except for the sounds to
+              practise. It’s made for Gujarati and Hindi speakers, because the standard public dataset
+              holds only Mandarin speakers.
+            </p>
+            <p class="result">
+              Its marks follow the experts’ with a correlation of <b>0.806</b> on 2,500 public test
+              clips. GOPT, the published baseline, reports 0.742.
+            </p>
+            <p>
+              Whether scorers like this are fair to Indian accents is still an open question, and
+              it’s what the project sets out to measure.
+            </p>
+            <p class="stack">Python, PyTorch, wav2vec 2.0, ONNX Runtime, FastAPI</p>
+            <p class="links">
+              <a href="https://fair-pronunciation-scorer.vercel.app/">Live preview<span class="vh"> of the pronunciation scorer</span></a>
+              <span>Private code</span>
+            </p>
           </div>
+          <figure>
+            <img class="light-only" src="assets/projects/pronunciation-light.webp" width="1040" height="676" loading="lazy" alt="The sentence “I think they sit here every day” on ruled lines. Everything is in ink except the “th” of “think”, and the mark in the margin is 7 out of 10." />
+            <img class="dark-only" src="assets/projects/pronunciation-dark.webp" width="1040" height="676" loading="lazy" alt="The sentence “I think they sit here every day” on ruled lines. Everything is in ink except the “th” of “think”, and the mark in the margin is 7 out of 10." />
+            <figcaption>One sound left to practise. Tapping it shows where to put your tongue.</figcaption>
+          </figure>
+        </article>
+
+        <article class="project">
+          <div class="project-text">
+            <h3>livepipe, real-time object detection</h3>
+            <p>
+              Finds objects in a live video stream and draws them in the browser. Every stage stamps
+              the time, so the dashboard shows where each millisecond goes.
+            </p>
+            <p class="result">
+              <b>88 ms</b> from frame in to result out at the 95th percentile, for one 30 fps stream
+              on a laptop CPU.
+            </p>
+            <p>
+              Batching frames, the usual trick on a GPU, made it worse here: with four streams, the
+              95th percentile rose to 259 ms.
+            </p>
+            <p class="stack">Python, ONNX Runtime, gRPC, Kafka, FastAPI, React</p>
+            <p class="links">
+              <a href="https://github.com/Prince-410/live-ML-pipeline">Code<span class="vh"> for livepipe</span></a>
+            </p>
+          </div>
+          <figure>
+            <img class="light-only" src="assets/projects/livepipe-light.webp" width="1280" height="853" loading="lazy" alt="The livepipe dashboard: latency figures along the top, a video frame with labelled boxes around dishes of food, and a bar chart of the time spent in each stage." />
+            <img class="dark-only" src="assets/projects/livepipe-dark.webp" width="1280" height="853" loading="lazy" alt="The livepipe dashboard: latency figures along the top, an old photo with labelled boxes around a person and a motorcycle, and a bar chart of the time spent in each stage." />
+            <figcaption>
+              The dashboard running live. Its figures include the camera and the browser, so they read
+              higher than the benchmark.
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="project">
+          <div class="project-text">
+            <h3>Collab, a shared editor that works offline</h3>
+            <p>
+              Several people can type in one Markdown document at once, lose their connection, keep
+              writing, and have everything merge when they’re back.
+            </p>
+            <p class="result">
+              The merge algorithm is <strong>written from scratch</strong>. Randomised tests shuffle, duplicate
+              and drop edits, then check that every copy ends up the same.
+            </p>
+            <p>
+              Any number of servers can share a document through Redis, with Postgres keeping the
+              history.
+            </p>
+            <p class="stack">TypeScript, React, Node.js, Redis, Postgres</p>
+            <p class="links">
+              <a href="https://github.com/Prince-410/collaborative-real-time-editor">Code<span class="vh"> for Collab</span></a>
+            </p>
+          </div>
+          <figure>
+            <img src="assets/projects/collab.webp" width="1280" height="520" loading="lazy" alt="The editor with Markdown on the left and a formatted preview on the right. Another person’s selection is highlighted with their name." />
+            <figcaption>Two people in one document, with a live preview.</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section class="wrap split">
+        <div>
+          <h2>More projects</h2>
+          <p class="aside">The code for these is private. I’m happy to walk through any of them.</p>
         </div>
-        <div class="footer-bottom">
-          <p>&copy; 2026 Prince Lakhani. Crafted with ❤️ and lots of ☕</p>
+        <ul class="rows">
+          <li>
+            <h3>CampusOps</h3>
+            <div>
+              <p>
+                Timetables, attendance and complaints for a university. An assistant answers from
+                campus data, and a scheduler proposes the fix that moves the fewest classes, for a
+                coordinator to approve. It runs on synthetic data for now.
+              </p>
+              <p class="stack">FastAPI, React, OR-Tools, LightGBM, Claude API, Postgres, MongoDB</p>
+            </div>
+          </li>
+          <li>
+            <h3>CodeGuardian</h3>
+            <div>
+              <p>
+                Reviews pull requests for bugs, security holes and slow code. Static analysers run
+                beside three AI reviewers, and a final pass filters out likely false alarms.
+              </p>
+              <p class="stack">Python, Claude API, FastAPI, Postgres, Redis, GitHub Actions</p>
+            </div>
+          </li>
+          <li>
+            <h3>Relay CRM</h3>
+            <div>
+              <p>
+                A sales CRM where deals, notes and edits appear on the whole team’s screens as they
+                happen. The database itself keeps each company’s records apart.
+              </p>
+              <p class="stack">TypeScript, React, Fastify, Postgres, Redis, Socket.IO</p>
+            </div>
+          </li>
+          <li>
+            <h3>Hisaab</h3>
+            <div>
+              <p>
+                Splits hostel and trip costs to the paisa, then finds the fewest UPI payments that
+                settle everyone. It works offline and syncs later.
+              </p>
+              <p class="stack">Python, FastAPI, React, Postgres</p>
+            </div>
+          </li>
+          <li>
+            <h3>TravelGo</h3>
+            <div>
+              <p>
+                A travel booking site for buses, trains, flights, cabs and stays. Seat maps update
+                live in every open browser, and your seat is held while you pay.
+              </p>
+              <p class="stack">TypeScript, React, Express, MongoDB, Socket.IO</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="wrap split">
+        <h2>Earlier work</h2>
+        <ul class="rows compact">
+          <li>
+            <h3><a href="https://github.com/Prince-410/FoodieDash">FoodieDash</a></h3>
+            <div>
+              <p>Food ordering with live order tracking and an admin dashboard.</p>
+              <p class="stack">React, Express, MongoDB, Socket.IO</p>
+            </div>
+          </li>
+          <li>
+            <h3><a href="https://github.com/Prince-410/Restaurant">FoodHub Ahmedabad</a></h3>
+            <div>
+              <p>Restaurant search and table booking, with sentiment scores on reviews.</p>
+              <p class="stack">Node.js, Express, MongoDB</p>
+            </div>
+          </li>
+          <li>
+            <h3><a href="https://github.com/Prince-410/Chat-Application">ChatHub</a></h3>
+            <div>
+              <p>Group and private chat with file sharing and saved history.</p>
+              <p class="stack">FastAPI, WebSockets, SQLite</p>
+            </div>
+          </li>
+          <li>
+            <h3><a href="https://github.com/Prince-410/Automated-Essay-Scoring">Essay scoring</a></h3>
+            <div>
+              <p>Predicts essay marks from sentence embeddings and writing features.</p>
+              <p class="stack">Python, Sentence Transformers, LightGBM, FastAPI</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="wrap split" id="about">
+        <h2>About</h2>
+        <div>
+          <div class="prose">
+            <p>
+              I’m a final-year computer science student at Adani University, specialising in AI and
+              machine learning. I like work where the answer can be checked: a forecast graded the
+              next day, a delay timed stage by stage, a score compared with an expert’s.
+            </p>
+            <p>
+              I work across the whole stack, from training a model to serving it and building the page
+              people use. Outside coursework I take part in hackathons and read papers on deep
+              learning and data science.
+            </p>
+          </div>
+          <dl class="skills">
+            <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, Java, C/C++, PHP</dd></div>
+            <div><dt>Machine learning</dt><dd>PyTorch, LightGBM, scikit-learn, ONNX Runtime, TensorFlow, Pandas, NumPy, Matplotlib, Seaborn</dd></div>
+            <div><dt>Backend and data</dt><dd>FastAPI, Node.js, Express, Postgres, MongoDB, MySQL, Redis, Kafka, Firebase</dd></div>
+            <div><dt>Frontend</dt><dd>React, HTML, CSS</dd></div>
+            <div><dt>Tools</dt><dd>Git, GitHub Actions, Docker, Jupyter, Postman</dd></div>
+          </dl>
         </div>
-      </div>
+      </section>
+
+      <section class="wrap split" id="results">
+        <h2>Education and results</h2>
+        <div>
+          <ul class="rows schools">
+            <li>
+              <p class="when">2023–2027</p>
+              <div>
+                <h3>B.Tech in Computer Science and Engineering (AI-ML)</h3>
+                <p>Adani University, Ahmedabad</p>
+                <p class="result">CGPA <b id="cgpa">8.44</b> out of 10 after <span id="semCount">six</span> semesters.</p>
+                <p class="stack">
+                  Coursework: data structures, algorithms, machine learning, deep learning, data
+                  science, databases, operating systems, computer networks, probability and statistics,
+                  linear algebra, discrete mathematics
+                </p>
+              </div>
+            </li>
+            <li>
+              <p class="when">2023</p>
+              <div>
+                <h3>Higher Secondary, Science with Computer Science</h3>
+                <p>Gujarat Secondary and Higher Secondary Education Board</p>
+                <p class="stack">80%, 96.87 percentile</p>
+              </div>
+            </li>
+            <li>
+              <p class="when">2021</p>
+              <div>
+                <h3>Secondary School Certificate</h3>
+                <p>Gujarat Secondary and Higher Secondary Education Board</p>
+                <p class="stack">91%, 98.21 percentile</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="needs-js">
+            <figure class="chart grades">
+              <p class="chart-title">Average grade by semester, out of 10</p>
+              <div class="plot" id="gradesPlot"></div>
+              <figcaption>SGPA covers one semester. CGPA covers the degree so far.</figcaption>
+            </figure>
+            <div id="semesters"></div>
+          </div>
+
+          <h3 class="sub">Certificates and awards</h3>
+          <ul class="plain">
+            <li>Machine Learning (Andrew Ng) and the Deep Learning Specialization, Coursera / NPTEL</li>
+            <li>Data Science course, CodeWithHarry</li>
+            <li>Top 10 of more than 50 teams in a university hackathon</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap split" id="contact">
+        <div>
+          <h2>Contact</h2>
+          <p class="aside">Write to me about an internship, a role, or anything on this page.</p>
+        </div>
+        <div class="contact">
+          <dl class="ways">
+            <div><dt>Email</dt><dd><a href="mailto:princelakhani74@gmail.com">princelakhani74@gmail.com</a></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+918799347883">+91 87993 47883</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/prince-lakhani-5233403a7/">prince-lakhani</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/Prince-410">Prince-410</a></dd></div>
+          </dl>
+          <form id="contactForm" action="https://formsubmit.co/princelakhani74@gmail.com" method="POST">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field wide">
+              <label for="subject">Subject <span>(optional)</span></label>
+              <input id="subject" name="subject" type="text" autocomplete="off" />
+            </div>
+            <div class="field wide">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="6" required></textarea>
+            </div>
+            <input type="hidden" name="_subject" value="Message from princelakhani.in" />
+            <input type="hidden" name="_template" value="table" />
+            <!-- Spam trap: people never see this field, so anything typed here came from a bot -->
+            <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="wide submit">
+              <button class="button" type="submit">Send message</button>
+              <p id="formStatus" role="status"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap site-footer">
+      <p>© 2026 Prince Lakhani</p>
+      <p><a href="https://github.com/Prince-410/Portfolio">Code for this site</a></p>
     </footer>
-
-    <!-- Secure Marksheet Viewer Modal -->
-    <div class="secure-modal" id="secureViewerModal">
-      <div class="secure-modal-backdrop" id="secureViewerBackdrop"></div>
-      <div class="secure-modal-container">
-        <div class="secure-modal-header">
-          <div class="secure-modal-title">
-            <i data-lucide="shield-alert" class="secure-icon"></i>
-            <span>Official Marksheet Preview (Read-Only)</span>
-          </div>
-          <button
-            class="secure-modal-close"
-            id="closeSecureViewer"
-            aria-label="Close viewer"
-          >
-            <i data-lucide="x"></i>
-          </button>
-        </div>
-        <div class="secure-modal-warning">
-          <i data-lucide="lock" class="warning-icon"></i>
-          <span
-            ><strong>Security Notice:</strong> Copying, printing, downloading,
-            or screenshotting this academic record is strictly prohibited by the
-            owner.</span
-          >
-        </div>
-        <div class="secure-modal-body">
-          <div class="secure-document-wrapper" id="secureDocumentWrapper">
-            <!-- Transparent shield: blocks right-click, drag, text-select -->
-            <div
-              class="secure-document-overlay"
-              id="secureDocumentOverlay"
-            ></div>
-            <!-- Diagonal watermark -->
-            <div class="secure-watermark-layer" id="secureWatermarkLayer"></div>
-            <!-- Rendered marksheet HTML injected by JS -->
-            <div
-              class="secure-marksheet-render"
-              id="secureMarksheetRender"
-            ></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script src="script.js"></script>
   </body>
 </html>
