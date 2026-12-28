@@ -24,7 +24,7 @@ Open the address it prints.
 
 SGPA, CGPA, the chart and the tables are worked out from that list. Visitors without JavaScript see the CGPA written in `index.html`, so change it there too (search for `id="cgpa"`).
 
-**Add the résumé.** Put `PrinceLakhani-Resume.pdf` in the main folder. Then find that name in `index.html` and delete the word `hidden` beside it.
+**Replace the résumé.** Save the new PDF over `Prince-Lakhani-Resume.pdf`. The menu links to that name.
 
 **Change a colour.** Every colour is at the top of `style.css`, once for the light theme and once for the dark. The dark values are repeated just below for visitors without JavaScript, so change both copies.
 
@@ -45,6 +45,7 @@ The page also describes CampusOps, CodeGuardian, Relay CRM, Hisaab and TravelGo,
 index.html         The page
 style.css          Colours, type and layout, in light and dark
 script.js          Theme switch, charts, results and the contact form
+Prince-Lakhani-Resume.pdf
 assets/fonts/      Anek Latin and its licence
 assets/projects/   Project screenshots
 assets/og.png      Preview image for shared links

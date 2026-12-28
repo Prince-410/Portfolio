@@ -842,7 +842,7 @@ textarea:focus-visible {
   .site-header nav {
     order: 3;
     flex: 1 0 100%;
-    gap: 22px;
+    gap: clamp(8px, 10vw - 23px, 28px);
   }
   .rows > li,
   .skills > div,
